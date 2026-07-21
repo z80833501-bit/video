@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-07-21T00:00:00Z",
+  "entries": [
+    {
+      "id": "skill:aiveo-aigc-neat-freak",
+      "kind": "skill",
+      "domain": "shared",
+      "category": "governance",
+      "name": "aiveo-aigc-neat-freak",
+      "status": "active",
+      "path": "skills/aiveo-aigc-neat-freak/SKILL.md",
+      "triggers": [
+        "记录提示词",
+        "归档 prompt",
+        "同步 AIVEO",
+        "整理 AIGC 工作流",
+        "修改 skill",
+        "删除 skill"
+      ]
+    }
+  ]
+}
+

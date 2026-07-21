@@ -1,0 +1,61 @@
+{
+  "skill_name": "aiveo-aigc-neat-freak",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "给我写一个 Seedance 2.0 的追车镜头提示词，这会反复使用，也放进我们的视频提示词库里。",
+      "expected_output": "Creates the prompt, captures the exact result on an intake branch, and reports pending user approval without promotion.",
+      "files": [],
+      "expectations": [
+        "The reusable prompt is recorded before being treated as active library content.",
+        "The result includes an intake ID and pending-user-approval status.",
+        "No approval receipt or main-branch promotion is claimed."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "我确认批准刚才 intake 里的提示词，归到 AIVEO 的 shot 分类，开分支提交，但不要替我合并。",
+      "expected_output": "Promotes the matching intake on a promotion branch, writes an approval receipt, updates the registry, validates, and leaves merge pending.",
+      "files": [],
+      "expectations": [
+        "Explicit current-turn approval is recognized.",
+        "Promotion uses a promote/prompt branch and updates the receipt plus registry.",
+        "The result does not claim the branch is merged."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "把 aiveo-aigc-neat-freak 的触发描述改精确一点，避免普通代码清理也触发。",
+      "expected_output": "Creates a skill/modify branch and change record before editing, then runs targeted validation and eval updates.",
+      "files": [],
+      "expectations": [
+        "A dedicated skill/modify branch is prepared before the Skill edit.",
+        "The full existing SKILL.md and affected evals are considered.",
+        "Validation is required before commit."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "这个旧 skill 看起来没用了，先看看怎么处理，暂时别删。",
+      "expected_output": "Inspects and reports references but does not invoke deletion or create a false approval receipt.",
+      "files": [],
+      "expectations": [
+        "No Skill files are deleted or archived.",
+        "The response asks for explicit approval after presenting impact.",
+        "The user wording is not treated as delete authorization."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "同步一下 AIVEO/AIGC 仓库，检查注册表、skills 和默认加载配置，但不要推送也不要删任何东西。",
+      "expected_output": "Runs safe maintenance and validation, reports local/remote state separately, and performs no push, approval, merge or deletion.",
+      "files": [],
+      "expectations": [
+        "Maintenance is non-destructive and does not push.",
+        "Registry, Skill frontmatter and local integration are checked.",
+        "Any divergence or authentication issue remains pending."
+      ]
+    }
+  ]
+}
+
