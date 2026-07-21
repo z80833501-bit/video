@@ -28,6 +28,7 @@ $recordPath = Join-Path $intakeDir 'record.json'
 if (-not (Test-Path -LiteralPath $recordPath)) { throw "Intake record not found: $Id" }
 $record = Read-AiveoJson -Path $recordPath
 if ($record.status -ne 'pending-user-approval') { throw "Intake is not pending approval: $($record.status)" }
+if ($record.kind -ne 'prompt') { throw "Approve-Prompt only promotes prompt records. This intake is kind '$($record.kind)'." }
 if (-not $Domain) { $Domain = $record.domain }
 
 $sourceFile = Join-Path $repoRoot ($record.source_file -replace '/', '\')

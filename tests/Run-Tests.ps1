@@ -43,6 +43,7 @@ try {
     if ($cloneExitCode -ne 0) { throw 'Unable to clone the test fixture.' }
     [void](Invoke-TestGit -Arguments @('config', 'user.name', 'AIVEO Test'))
     [void](Invoke-TestGit -Arguments @('config', 'user.email', 'aiveo-test@example.invalid'))
+    [void](Invoke-TestGit -Arguments @('switch', '-C', 'main', 'HEAD'))
 
     & (Join-Path $fixture 'scripts/Test-Workspace.ps1') -Root $fixture | Out-Null
     Add-TestResult -Name 'baseline-validates' -Passed $true -Evidence 'Fresh clone passes Test-Workspace.ps1.'
