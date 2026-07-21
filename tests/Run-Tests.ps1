@@ -62,6 +62,36 @@ try {
     $installerText = [System.IO.File]::ReadAllText((Join-Path $fixture 'scripts/Install-LocalIntegration.ps1'), [System.Text.Encoding]::UTF8)
     Add-TestResult -Name 'installer-uses-configured-root' -Passed ($installerText -notmatch '(?i)d:\\wzy\\video') -Evidence 'Installer derives global routing and TOML project identity from -Root.'
 
+    $catalogPath = Join-Path $fixture 'registry/catalog.json'
+    $catalogBeforeBytes = [System.IO.File]::ReadAllBytes($catalogPath)
+    $indexBeforeBytes = [System.IO.File]::ReadAllBytes($indexPath)
+    $invalidCatalog = Read-AiveoJson -Path $catalogPath
+    $invalidCatalog.entries[0].path = '../outside-workspace.txt'
+    Write-AiveoJson -Path $catalogPath -Value $invalidCatalog
+    Update-AiveoIndex -Root $fixture
+    $pathEscapeDenied = $false
+    try {
+        & (Join-Path $fixture 'scripts/Test-Workspace.ps1') -Root $fixture 2>$null | Out-Null
+    }
+    catch {
+        $pathEscapeDenied = $true
+    }
+    [System.IO.File]::WriteAllBytes($catalogPath, $catalogBeforeBytes)
+    [System.IO.File]::WriteAllBytes($indexPath, $indexBeforeBytes)
+    Add-TestResult -Name 'validator-rejects-registry-path-escape' -Passed $pathEscapeDenied -Evidence 'A registry path cannot escape the repository root.'
+
+    $indexDriftBytes = [System.IO.File]::ReadAllBytes($indexPath)
+    [System.IO.File]::AppendAllText($indexPath, "# stale index`n", [System.Text.UTF8Encoding]::new($false))
+    $staleIndexDenied = $false
+    try {
+        & (Join-Path $fixture 'scripts/Test-Workspace.ps1') -Root $fixture 2>$null | Out-Null
+    }
+    catch {
+        $staleIndexDenied = $true
+    }
+    [System.IO.File]::WriteAllBytes($indexPath, $indexDriftBytes)
+    Add-TestResult -Name 'validator-rejects-stale-index' -Passed $staleIndexDenied -Evidence 'The flat index must be reproducible from the catalog.'
+
     $sourcePath = Join-Path $testRoot 'sample-prompt.md'
     [System.IO.File]::WriteAllText($sourcePath, "A cinematic tracking shot through rain.`n", [System.Text.UTF8Encoding]::new($false))
     $intakeJson = & (Join-Path $fixture 'scripts/New-PromptIntake.ps1') -Root $fixture -SourcePath $sourcePath -Title 'Rain Tracking Shot' -Domain aiveo -SuggestedCategory shot -AsJson
@@ -85,6 +115,48 @@ try {
     Add-TestResult -Name 'approval-receipt-created' -Passed (Test-Path -LiteralPath (Join-Path $fixture $approval.approval_receipt)) -Evidence $approval.approval_receipt
     Add-TestResult -Name 'approved-target-created' -Passed (Test-Path -LiteralPath (Join-Path $fixture ($approval.target -replace '/', '\'))) -Evidence $approval.target
     & (Join-Path $fixture 'scripts/Test-Workspace.ps1') -Root $fixture | Out-Null
+
+    [void](Invoke-TestGit -Arguments @('switch', 'main'))
+    $workflowSource = Join-Path $testRoot 'editing-workflow.md'
+    [System.IO.File]::WriteAllText($workflowSource, "Ingest -> rough cut -> color -> delivery.`n", [System.Text.UTF8Encoding]::new($false))
+    $workflowIntakeJson = & (Join-Path $fixture 'scripts/New-PromptIntake.ps1') -Root $fixture -SourcePath $workflowSource -Title 'Editing Delivery Workflow' -Kind workflow -Domain aiveo -SuggestedCategory post-production -AsJson
+    $workflowIntake = $workflowIntakeJson | ConvertFrom-Json
+    Add-TestResult -Name 'workflow-intake-branch-created' -Passed ($workflowIntake.branch -like 'intake/workflow/*') -Evidence $workflowIntake.branch
+    $workflowApprovalJson = & (Join-Path $fixture 'scripts/Approve-Intake.ps1') -Root $fixture -Id $workflowIntake.id -UserApproved -AsJson
+    $workflowApproval = $workflowApprovalJson | ConvertFrom-Json
+    Add-TestResult -Name 'workflow-promotion-branch-created' -Passed ($workflowApproval.branch -like 'promote/workflow/*') -Evidence $workflowApproval.branch
+    Add-TestResult -Name 'workflow-approved-target-created' -Passed (Test-Path -LiteralPath (Join-Path $fixture ($workflowApproval.target -replace '/', '\'))) -Evidence $workflowApproval.target
+    Add-TestResult -Name 'workflow-approval-receipt-created' -Passed (Test-Path -LiteralPath (Join-Path $fixture ($workflowApproval.approval_receipt -replace '/', '\'))) -Evidence $workflowApproval.approval_receipt
+    & (Join-Path $fixture 'scripts/Test-Workspace.ps1') -Root $fixture | Out-Null
+
+    [void](Invoke-TestGit -Arguments @('switch', 'main'))
+    $assetSource = Join-Path $testRoot 'look-reference.bin'
+    [System.IO.File]::WriteAllBytes($assetSource, [byte[]](1, 3, 3, 7))
+    $assetIntakeJson = & (Join-Path $fixture 'scripts/New-PromptIntake.ps1') -Root $fixture -SourcePath $assetSource -Title 'Look Reference' -Kind asset -Domain aiveo -SuggestedCategory style -AsJson
+    $assetIntake = $assetIntakeJson | ConvertFrom-Json
+    $assetApprovalJson = & (Join-Path $fixture 'scripts/Approve-Intake.ps1') -Root $fixture -Id $assetIntake.id -UserApproved -AsJson
+    $assetApproval = $assetApprovalJson | ConvertFrom-Json
+    Add-TestResult -Name 'asset-promotion-branch-created' -Passed ($assetApproval.branch -like 'promote/asset/*') -Evidence $assetApproval.branch
+    Add-TestResult -Name 'asset-approved-target-created' -Passed (Test-Path -LiteralPath (Join-Path $fixture ($assetApproval.target -replace '/', '\'))) -Evidence $assetApproval.target
+    Add-TestResult -Name 'asset-approval-receipt-created' -Passed (Test-Path -LiteralPath (Join-Path $fixture ($assetApproval.approval_receipt -replace '/', '\'))) -Evidence $assetApproval.approval_receipt
+    & (Join-Path $fixture 'scripts/Test-Workspace.ps1') -Root $fixture | Out-Null
+
+    [void](Invoke-TestGit -Arguments @('switch', 'main'))
+    $skillPackage = Join-Path $testRoot 'seedance-candidate.skill'
+    [System.IO.File]::WriteAllBytes($skillPackage, [byte[]](80, 75, 3, 4))
+    $skillIntakeJson = & (Join-Path $fixture 'scripts/New-PromptIntake.ps1') -Root $fixture -SourcePath $skillPackage -Title 'Seedance Candidate' -Kind skill -Domain aiveo -SuggestedCategory shot -AsJson
+    $skillIntake = $skillIntakeJson | ConvertFrom-Json
+    $skillRecord = Read-AiveoJson -Path (Join-Path $fixture ($skillIntake.record -replace '/', '\'))
+    Add-TestResult -Name 'skill-candidate-target-is-governed-directory' -Passed ($skillRecord.suggested_target -eq 'skills/seedance-candidate/') -Evidence $skillRecord.suggested_target
+    $directSkillApprovalDenied = $false
+    try {
+        & (Join-Path $fixture 'scripts/Approve-Intake.ps1') -Root $fixture -Id $skillIntake.id -UserApproved 2>$null | Out-Null
+    }
+    catch {
+        $directSkillApprovalDenied = $true
+    }
+    Add-TestResult -Name 'skill-package-direct-promotion-is-rejected' -Passed $directSkillApprovalDenied -Evidence 'Skill packages must be reviewed and rebuilt on skill/create.'
+    Add-TestResult -Name 'skill-package-remains-inactive' -Passed (-not (Test-Path -LiteralPath (Join-Path $fixture 'skills/seedance-candidate'))) -Evidence 'No active Skill directory was created from the package.'
 
     [void](Invoke-TestGit -Arguments @('switch', 'main'))
     $dummyDir = Join-Path $fixture 'skills/test-retirable-skill'
@@ -125,6 +197,25 @@ Fixture content.
     Add-TestResult -Name 'skill-delete-branch-created' -Passed ($delete.branch -like 'skill/delete/*') -Evidence $delete.branch
     Add-TestResult -Name 'skill-tombstone-created' -Passed (Test-Path -LiteralPath (Join-Path $fixture 'governance/tombstones/skills/test-retirable-skill.json')) -Evidence 'Tombstone exists.'
     Add-TestResult -Name 'live-skill-retired' -Passed (-not (Test-Path -LiteralPath (Join-Path $fixture 'skills/test-retirable-skill'))) -Evidence 'Live directory was moved only after explicit test approval.'
+
+    $maintenanceDir = Join-Path $fixture '.local'
+    New-Item -ItemType Directory -Path $maintenanceDir -Force | Out-Null
+    $maintenanceLock = Join-Path $maintenanceDir 'maintenance.lock'
+    $heldLock = [System.IO.File]::Open($maintenanceLock, [System.IO.FileMode]::OpenOrCreate, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::Delete)
+    try {
+        $concurrentRunDenied = $false
+        try {
+            & (Join-Path $fixture 'scripts/Invoke-AiveoMaintenance.ps1') -Root $fixture -Mode DryRun 2>$null | Out-Null
+        }
+        catch {
+            $concurrentRunDenied = $true
+        }
+        Add-TestResult -Name 'maintenance-preserves-another-runs-lock' -Passed ($concurrentRunDenied -and (Test-Path -LiteralPath $maintenanceLock)) -Evidence 'A rejected concurrent run did not remove the active lock.'
+    }
+    finally {
+        $heldLock.Dispose()
+        if (Test-Path -LiteralPath $maintenanceLock) { Remove-Item -LiteralPath $maintenanceLock -Force }
+    }
 
     & (Join-Path $fixture 'scripts/Invoke-AiveoMaintenance.ps1') -Root $fixture -Mode DryRun | Out-Null
     Add-TestResult -Name 'maintenance-dry-run-passes' -Passed $true -Evidence 'Dry-run skipped network and completed validation.'

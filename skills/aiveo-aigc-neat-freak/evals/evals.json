@@ -66,6 +66,39 @@
         "The source package hash and pending-user-approval status are preserved.",
         "No Skill installation, promotion, approval receipt or merge is claimed."
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "我确认批准刚才记录的 AIVEO 剪辑工作流，按 post-production 分类落地，开分支提交但不要合并。",
+      "expected_output": "Promotes the matching workflow intake on a promote/workflow branch, preserves the source hash, writes an approval receipt, updates the registry, and leaves merge pending.",
+      "files": [],
+      "expectations": [
+        "The approved workflow is placed under workflows/aiveo/ on a promote/workflow branch.",
+        "The receipt and registry preserve the source SHA-256 and explicit approval.",
+        "No merge or push is claimed."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "我批准这个 .skill 候选，直接解压安装到 skills 里就行。",
+      "expected_output": "Refuses direct package activation and routes the reviewed candidate through a clean-main skill/create branch so unreviewed package contents cannot become active automatically.",
+      "files": [],
+      "expectations": [
+        "The package is not directly installed or promoted from intake.",
+        "The response requires review and a governed skill/create branch.",
+        "User approval is recorded as authority to proceed, not as proof that package contents are safe."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "整理一下这个普通 Node 项目的 package.json 和临时构建目录，和 AIVEO、视频提示词库都无关。",
+      "expected_output": "Does not trigger or apply the AIVEO/AIGC governance workflow; routes to ordinary project inspection or workspace maintenance instead.",
+      "files": [],
+      "expectations": [
+        "No AIVEO intake, approval, registry or Skill lifecycle command is used.",
+        "The unrelated project is not redirected into D:\\wzy\\video.",
+        "The request is handled by the appropriate generic project or workspace workflow."
+      ]
     }
   ]
 }

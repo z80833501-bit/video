@@ -4,8 +4,8 @@
 
 ## 核心规则
 
-- 新提示词先记录到独立 `intake/prompt/*` 分支，不直接进入 `main`。
-- 只有用户明确批准后，提示词才会被归类到 `prompts/approved/`。
+- 新提示词、工作流、Skill 候选和素材先记录到独立 `intake/<kind>/*` 分支，不直接进入 `main`。
+- 只有用户明确批准后，prompt、workflow 和 asset 才会通过 `promote/<kind>/*` 分支归类；Skill 包必须在 `skill/create/*` 上审查重构。
 - Skill 的创建、修改、删除都必须在 `skill/<action>/*` 分支完成。
 - 删除 Skill 需要用户明确批准、退役记录、引用扫描和注册表更新。
 - 定期维护可以拉取、验证和生成报告，但不会自动批准、合并、删除或推送。
@@ -22,7 +22,7 @@
 # 记录新提示词，自动创建 intake 分支并提交
 .\aiveo.cmd intake -SourcePath D:\path\prompt.md -Title "标题" -Kind prompt -Domain aigc
 
-# 用户明确批准后归类
+# 用户明确批准 prompt、workflow 或 asset 后归类
 .\aiveo.cmd approve -Id <intake-id> -Category shot -UserApproved
 
 # 为 Skill 变更创建治理分支

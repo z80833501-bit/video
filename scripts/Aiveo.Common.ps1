@@ -161,12 +161,33 @@ function Get-AiveoRelativePath {
     return $pathFull.Substring($rootFull.Length).Replace('\', '/')
 }
 
+function Resolve-AiveoRepositoryPath {
+    param(
+        [Parameter(Mandatory = $true)][string]$Root,
+        [Parameter(Mandatory = $true)][string]$RelativePath
+    )
+
+    if ([string]::IsNullOrWhiteSpace($RelativePath)) {
+        throw 'Repository-relative path cannot be empty.'
+    }
+    if ([System.IO.Path]::IsPathRooted($RelativePath)) {
+        throw "Repository path must be relative: $RelativePath"
+    }
+
+    $rootFull = [System.IO.Path]::GetFullPath($Root).TrimEnd('\', '/') + [System.IO.Path]::DirectorySeparatorChar
+    $pathFull = [System.IO.Path]::GetFullPath((Join-Path $Root ($RelativePath -replace '/', '\')))
+    if (-not $pathFull.StartsWith($rootFull, [System.StringComparison]::OrdinalIgnoreCase)) {
+        throw "Repository path escapes the workspace: $RelativePath"
+    }
+    return $pathFull
+}
+
 function Get-AiveoCatalog {
     param([Parameter(Mandatory = $true)][string]$Root)
     return Read-AiveoJson -Path (Join-Path $Root 'registry/catalog.json')
 }
 
-function Update-AiveoIndex {
+function Get-AiveoIndexContent {
     param([Parameter(Mandatory = $true)][string]$Root)
 
     $catalog = Get-AiveoCatalog -Root $Root
@@ -181,5 +202,11 @@ function Update-AiveoIndex {
     foreach ($entry in @($catalog.entries | Sort-Object kind, domain, category, name)) {
         $lines += "| $($entry.kind) | $($entry.domain) | $($entry.category) | $($entry.name) | $($entry.status) | ``$($entry.path)`` |"
     }
-    Write-AiveoUtf8 -Path (Join-Path $Root 'registry/INDEX.md') -Content (($lines -join [Environment]::NewLine) + [Environment]::NewLine)
+    return (($lines -join [Environment]::NewLine) + [Environment]::NewLine)
+}
+
+function Update-AiveoIndex {
+    param([Parameter(Mandatory = $true)][string]$Root)
+
+    Write-AiveoUtf8 -Path (Join-Path $Root 'registry/INDEX.md') -Content (Get-AiveoIndexContent -Root $Root)
 }

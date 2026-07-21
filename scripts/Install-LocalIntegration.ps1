@@ -46,7 +46,7 @@ $managedBlock = @'
 {0}
 # AIVEO / AIGC Default Routing
 
-For AIVEO, AIGC, video generation, cinematic workflow, prompt-library, asset-planning, or related Skill lifecycle work, first read `{1}` and then `{2}`. Load only indexed files relevant to the task. Record new prompts through `{3} intake`; never promote content or delete a Skill without explicit user approval in the current conversation.
+For AIVEO, AIGC, video generation, cinematic workflow, prompt-library, asset-planning, or related Skill lifecycle work, first read `{1}` and then `{2}`. Load only indexed files relevant to the task. Record new reusable content through `{3} intake`; never promote content or delete a Skill without explicit user approval in the current conversation.
 {4}
 '@ -f $startMarker, $agentsPath, $indexPath, $routerPath, $endMarker
 $pattern = '(?s)' + [regex]::Escape($startMarker) + '.*?' + [regex]::Escape($endMarker)
