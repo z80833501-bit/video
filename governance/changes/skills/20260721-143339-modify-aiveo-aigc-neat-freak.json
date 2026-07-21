@@ -1,0 +1,14 @@
+{
+    "schema_version":  1,
+    "skill":  "aiveo-aigc-neat-freak",
+    "action":  "modify",
+    "reason":  "Quality review: complete multi-kind promotion, harden validation, and fix maintenance locking.",
+    "replacement":  null,
+    "branch":  "skill/modify/aiveo-aigc-neat-freak-20260721-143339",
+    "created_at":  "2026-07-21T14:33:39.4352665+00:00",
+    "status":  "implemented-pending-validation",
+    "explicit_user_approval":  false,
+    "references_to_review":  [
+
+                             ]
+}

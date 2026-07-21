@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-07-21T00:00:00Z",
+  "updated_at": "2026-07-21T14:33:39Z",
   "entries": [
     {
       "id": "skill:aiveo-aigc-neat-freak",
@@ -13,6 +13,8 @@
       "triggers": [
         "记录提示词",
         "归档 prompt",
+        "批准工作流",
+        "批准素材",
         "同步 AIVEO",
         "整理 AIGC 工作流",
         "修改 skill",
@@ -21,4 +23,3 @@
     }
   ]
 }
-

@@ -53,6 +53,12 @@ else {
 }
 
 $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $targetSource).Hash.ToLowerInvariant()
+$suggestedTarget = switch ($Kind) {
+    'prompt' { "prompts/approved/$Domain/$SuggestedCategory/$slug$extension" }
+    'workflow' { "workflows/$Domain/$slug$extension" }
+    'asset' { "assets/$Domain/$id/$sourceName" }
+    'skill' { "skills/$slug/" }
+}
 $record = [ordered]@{
     schema_version = 1
     id = $id
@@ -66,7 +72,7 @@ $record = [ordered]@{
     sha256 = $hash
     created_at = $now.ToString('o')
     created_by = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
-    suggested_target = if ($Kind -eq 'prompt') { "prompts/approved/$Domain/$SuggestedCategory/$slug$extension" } else { "$kindDirectory/$Domain/$slug$extension" }
+    suggested_target = $suggestedTarget
     approval = $null
 }
 Write-AiveoJson -Path (Join-Path $intakeDir 'record.json') -Value $record
@@ -94,6 +100,6 @@ $result = [ordered]@{
     branch = $branch
     record = "intake/$kindDirectory/$id/record.json"
     sha256 = $hash
-    next = if ($Kind -eq 'prompt') { ".\aiveo.cmd approve -Id $id -Category $SuggestedCategory -UserApproved" } else { "Review this $Kind candidate; use its governed lifecycle only after explicit user approval." }
+    next = if ($Kind -eq 'skill') { 'Review and rebuild this candidate through skill-change after explicit user approval; packages are never activated directly.' } else { ".\aiveo.cmd approve -Id $id -Category $SuggestedCategory -UserApproved" }
 }
 if ($AsJson) { $result | ConvertTo-Json -Depth 6 } else { [pscustomobject]$result | Format-List }

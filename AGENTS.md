@@ -13,7 +13,7 @@
 
 - 收到新的提示词、工作流或 Skill 草稿时，先调用 `aiveo.cmd intake` 记录原文、来源哈希和待审批状态。
 - “记录”不等于“批准”。没有当前对话中用户的明确批准，不得把待审批内容移动到 `prompts/approved/`，不得代表用户填写批准凭证。
-- 用户明确批准后，调用 `aiveo.cmd approve`，按 `domain/category` 归类，更新注册表，并在 `promote/prompt/*` 分支提交。
+- 用户明确批准 prompt、workflow 或 asset 后，调用 `aiveo.cmd approve`，按 `domain/category` 归类，更新注册表，并在 `promote/<kind>/*` 分支提交。Skill 候选包必须改走 `skill/create/*` 审查重构。
 - `main` 只保存已经批准、验证通过的现役内容和治理基础设施。
 
 ## Skill 生命周期
@@ -41,4 +41,3 @@
 ## 完成标准
 
 交付前报告：当前分支、改动文件、审批状态、验证结果、远端状态和仍为 `pending` 的项目。不要把未推送、未批准或未合并描述成完成。
-

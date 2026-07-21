@@ -13,6 +13,7 @@ $reportDir = Join-Path $localDir 'reports'
 New-Item -ItemType Directory -Path $reportDir -Force | Out-Null
 $lockPath = Join-Path $localDir 'maintenance.lock'
 $lockStream = $null
+$lockAcquired = $false
 $started = [DateTimeOffset]::UtcNow
 $syncStatus = 'not-run'
 $validationStatus = 'not-run'
@@ -21,7 +22,9 @@ $failed = $false
 
 try {
     try {
-        $lockStream = [System.IO.File]::Open($lockPath, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
+        $lockStream = [System.IO.File]::Open($lockPath, [System.IO.FileMode]::OpenOrCreate, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::None)
+        $lockAcquired = $true
+        $lockStream.SetLength(0)
         $payload = [System.Text.Encoding]::UTF8.GetBytes("pid=$PID started=$($started.ToString('o'))")
         $lockStream.Write($payload, 0, $payload.Length)
         $lockStream.Flush()
@@ -87,7 +90,7 @@ try {
 }
 finally {
     if ($lockStream) { $lockStream.Dispose() }
-    if (Test-Path -LiteralPath $lockPath) { Remove-Item -LiteralPath $lockPath -Force }
+    if ($lockAcquired -and (Test-Path -LiteralPath $lockPath)) { Remove-Item -LiteralPath $lockPath -Force }
 }
 
 $finished = [DateTimeOffset]::UtcNow
@@ -108,4 +111,3 @@ $report.report_path = $reportPath
 [pscustomobject]$report | Format-List
 
 if ($failed) { throw "Maintenance completed with pending failures. Report: $reportPath" }
-
