@@ -1,0 +1,82 @@
+[
+  {
+    "query": "给我做一个 Seedance 2.0 文生视频提示词：清晨码头，渔船靠岸，十秒钟，保留现场声音。",
+    "should_trigger": true
+  },
+  {
+    "query": "我在豆包里用 Seedance，@Image 1 是人物、@Video 1 是运镜，帮我写成 15 秒三镜头。",
+    "should_trigger": true
+  },
+  {
+    "query": "这段 Seedance prompt 总让人物变脸，帮我诊断并重写，但不要承诺百分百一致。",
+    "should_trigger": true
+  },
+  {
+    "query": "Seedance 2.0 怎么给图片、视频、音频参考分工？先讲方法，再给一个短例子。",
+    "should_trigger": true
+  },
+  {
+    "query": "给 @Video 2 写 Seedance extension prompt，从末帧接着走，保持雨势和镜头方向。",
+    "should_trigger": true
+  },
+  {
+    "query": "Seedance 编辑模式：把源视频的办公室背景替换成 @Image 3，人物对白和动作不要变。",
+    "should_trigger": true
+  },
+  {
+    "query": "write a Seedance 2.0 I2V prompt using @Image 1 as the opening frame; explain the assumptions after the prompt",
+    "should_trigger": true
+  },
+  {
+    "query": "这轮我们已经确定用 Seedance。把刚才的火车站场景压成 8 秒，只要提示词。",
+    "should_trigger": true
+  },
+  {
+    "query": "Seedance 能不能混合 4 张图、1 个视频和一段音乐？核对能力后给素材映射方案。",
+    "should_trigger": true
+  },
+  {
+    "query": "写一个可复用的 Seedance 菜市场一镜到底 prompt，完成后记录到 AIVEO intake，别批准。",
+    "should_trigger": true
+  },
+  {
+    "query": "做一个电影感追车镜头，雨夜老城区，先给我通用分镜，不限定生成平台。",
+    "should_trigger": false
+  },
+  {
+    "query": "给可灵 3.0 写图生视频提示词，参考图里的人走到窗边。",
+    "should_trigger": false
+  },
+  {
+    "query": "Runway Gen-4 的 reference 功能该怎么写 prompt？",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我分析这个短片剧本的第二幕节奏和人物动机，先不要做视频。",
+    "should_trigger": false
+  },
+  {
+    "query": "把这组采访素材整理成 Premiere 剪辑清单，标出 B-roll 插入点。",
+    "should_trigger": false
+  },
+  {
+    "query": "做一张电影海报，主角站在霓虹雨巷，输出 Midjourney 提示词。",
+    "should_trigger": false
+  },
+  {
+    "query": "给我一份摄影现场的镜头表，要有景别、机位和器材，不涉及 AI 生成。",
+    "should_trigger": false
+  },
+  {
+    "query": "整理 AIVEO 仓库里的重复 prompt，检查注册表和分支，不要生成新视频提示词。",
+    "should_trigger": false
+  },
+  {
+    "query": "写一个通用的 Sora 提示词，宇航员在月面修理天线。",
+    "should_trigger": false
+  },
+  {
+    "query": "我需要一个分镜脚本模板，给真人广告导演开会用，还没决定生成模型。",
+    "should_trigger": false
+  }
+]

@@ -4,4 +4,5 @@ Generated from `registry/catalog.json`. Load only entries needed for the current
 
 | Kind | Domain | Category | Name | Status | Path |
 |---|---|---|---|---|---|
+| skill | aiveo | shot | seedance-clean | active | `skills/seedance-clean/SKILL.md` |
 | skill | shared | governance | aiveo-aigc-neat-freak | active | `skills/aiveo-aigc-neat-freak/SKILL.md` |

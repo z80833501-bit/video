@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-07-21T14:33:39Z",
+  "updated_at": "2026-07-21T15:21:59Z",
   "entries": [
     {
       "id": "skill:aiveo-aigc-neat-freak",
@@ -19,6 +19,24 @@
         "整理 AIGC 工作流",
         "修改 skill",
         "删除 skill"
+      ]
+    },
+    {
+      "id": "skill:seedance-clean",
+      "kind": "skill",
+      "domain": "aiveo",
+      "category": "shot",
+      "name": "seedance-clean",
+      "status": "active",
+      "path": "skills/seedance-clean/SKILL.md",
+      "triggers": [
+        "Seedance 2.0 提示词",
+        "Seedance prompt",
+        "豆包 Seedance",
+        "Seedance 图生视频",
+        "Seedance 多模态参考",
+        "Seedance 视频编辑",
+        "Seedance 视频续写"
       ]
     }
   ]

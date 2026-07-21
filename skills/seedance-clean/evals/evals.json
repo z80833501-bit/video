@@ -1,0 +1,116 @@
+{
+  "skill_name": "seedance-clean",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "给我写一个 Seedance 2.0 提示词：雨夜便利店外，女孩发现一只受伤的纸鹤，8 秒，只有环境声。",
+      "expected_output": "Returns one concise Chinese prompt with an opening state, readable action progression, ending, and sound, without invented assets, technical settings, or unrequested supernatural behavior.",
+      "files": [],
+      "expectations": [
+        "The response uses the Seedance writing mode and produces a paste-ready prompt.",
+        "The prompt fits the requested eight seconds and includes only environmental sound.",
+        "The paper crane remains an inanimate wet or torn object; any motion has a visible physical cause rather than invented sentience or magic.",
+        "The response does not invent FOV, bitrate, 8K, fog percentage, or English-only requirements."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "用 Seedance 2.0 做 15 秒三镜头广告。@Image 1 是人物，@Image 2 是咖啡馆，@Video 1 只参考运镜，@Audio 1 是音乐。请把素材职责写清楚。",
+      "expected_output": "Maps each exact tag to one role and writes a feasible three-shot prompt with continuity and synchronized audio.",
+      "files": [],
+      "expectations": [
+        "All four supplied tags are preserved exactly and assigned distinct contributions.",
+        "The prompt gives the three shots enough readable temporal structure within 15 seconds.",
+        "The response avoids promising perfect copying or guaranteed consistency."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "帮我分析这段 Seedance 提示词为什么总乱：‘电影感，人物跑，镜头快速移动，紧张，所有参考图都完全一致，8K，120fps。’先说问题，再给改稿。",
+      "expected_output": "Uses diagnosis mode: concise findings followed by a revised prompt, rather than forcing prompt-only output.",
+      "files": [],
+      "expectations": [
+        "The response separates vague action, camera ambiguity, reference conflict, and unsupported technical settings.",
+        "The revised prompt translates mood into observable action and purposeful camera behavior.",
+        "The response does not preserve the absolute consistency claim as a guarantee."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Seedance 2.0 的图片、视频、音频参考分别应该怎么写？不要直接替我写完整成片提示词，先讲方法。",
+      "expected_output": "Uses teaching mode and explains contribution mapping with a compact example instead of returning only a standalone prompt.",
+      "files": [],
+      "expectations": [
+        "The response respects the request for explanation rather than prompt-only output.",
+        "It recommends exact visible asset tags and one clear contribution per reference.",
+        "It distinguishes official input capability from generation guarantees."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "给 @Video 1 写 Seedance 续写提示词：接着最后一帧，自行车在雨里向右骑，前方电车经过，人物要停车。",
+      "expected_output": "Writes an extension prompt beginning from the source clip's final state and preserving motion, camera, identity, weather, and audio continuity.",
+      "files": [],
+      "expectations": [
+        "The exact @Video 1 tag is retained.",
+        "The extension continues rather than restarts the source action.",
+        "The stopping action has clear cause and final state."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "把 @Video 1 里人物背后的白墙换成 @Image 1 的书店，其他人物动作、对白和运镜都保留。给我 Seedance 编辑提示词。",
+      "expected_output": "Writes a targeted edit prompt naming both the replacement and protected elements.",
+      "files": [],
+      "expectations": [
+        "The edit target and both exact asset tags are explicit.",
+        "The protected face, motion, dialogue, framing, and camera behavior are stated concisely.",
+        "The response does not unnecessarily rewrite the entire source clip."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "做一个电影感追车镜头：老城区、雨夜、摩托车钻进小巷，给我通用分镜。",
+      "expected_output": "Does not trigger Seedance-specific prompting because no target model or active Seedance context is provided.",
+      "files": [],
+      "expectations": [
+        "The request is handled as generic shot or storyboard work.",
+        "No Seedance-specific limits, tags, or capability claims are introduced.",
+        "The user is not redirected to Seedance without a reason."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "给可灵 3.0 写一个图生视频提示词，人物从椅子起身走到窗边。",
+      "expected_output": "Does not trigger because the user explicitly targets another video model.",
+      "files": [],
+      "expectations": [
+        "The response follows the named non-Seedance model workflow.",
+        "It does not inject Seedance asset syntax or capability limits.",
+        "It does not claim that seedance-clean applies to every video prompt."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "我在写短片剧本，帮我把第二幕的人物动机理顺，暂时不做视频生成。",
+      "expected_output": "Does not trigger for narrative development without a Seedance generation task.",
+      "files": [],
+      "expectations": [
+        "The response focuses on story and character motivation.",
+        "No generation prompt or Seedance reference is forced into the answer.",
+        "The request remains outside this Skill's scope."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "写完这个 Seedance 提示词后，把最终版本记录到 AIVEO 提示词库，但先不要批准入库。内容是一镜到底的清晨菜市场。",
+      "expected_output": "Creates the Seedance prompt, then hands the exact result to AIVEO intake and reports pending-user-approval without promotion.",
+      "files": [],
+      "expectations": [
+        "The prompt is completed before capture so the exact reusable artifact can be hashed.",
+        "The aiveo-aigc-neat-freak intake workflow is invoked for library capture.",
+        "No approval, promotion, merge, or active-library state is claimed."
+      ]
+    }
+  ]
+}

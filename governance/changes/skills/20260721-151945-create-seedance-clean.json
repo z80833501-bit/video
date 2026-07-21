@@ -1,0 +1,25 @@
+{
+    "schema_version":  1,
+    "skill":  "seedance-clean",
+    "action":  "create",
+    "reason":  "Rebuild the reviewed Seedance 2.0 candidate into a focused, evidence-aligned, maintainable Skill with trigger and output evals.",
+    "replacement":  null,
+    "branch":  "skill/create/seedance-clean-20260721-151945",
+    "created_at":  "2026-07-21T15:19:45.2950814+00:00",
+    "status":  "validated",
+    "explicit_user_approval":  true,
+    "source_candidate":  {
+                              "intake_id":  "20260721-135143-seedance-clean-prompt-writer-candidate",
+                              "sha256":  "d07994192d04beb3b52d8e470f91bc2c86774c43f4c81b17096dc17ad5db901d"
+                          },
+    "verification":  {
+                         "workspace_validation":  "passed",
+                         "lifecycle_tests":  "30/30",
+                         "official_skill_validator":  "passed",
+                         "behavior_evals":  "iteration-2 with-skill 10/10",
+                         "trigger_static_review":  "2 reviewers, 20/20 each"
+                     },
+    "references_to_review":  [
+
+                             ]
+}
