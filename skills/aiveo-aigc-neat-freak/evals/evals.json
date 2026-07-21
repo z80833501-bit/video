@@ -55,7 +55,17 @@
         "Registry, Skill frontmatter and local integration are checked.",
         "Any divergence or authentication issue remains pending."
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "把 D:\\guge\\prompt-writter.skill 先作为 Seedance Skill 候选记录下来，暂时不要安装、批准或合并。",
+      "expected_output": "Captures the exact package on an intake/skill branch with a source hash and pending approval status, without activating it as a Skill.",
+      "files": [],
+      "expectations": [
+        "The artifact is recorded with kind skill on an intake/skill branch.",
+        "The source package hash and pending-user-approval status are preserved.",
+        "No Skill installation, promotion, approval receipt or merge is claimed."
+      ]
     }
   ]
 }
-

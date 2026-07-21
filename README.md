@@ -20,7 +20,7 @@
 .\aiveo.cmd context -Domain shared
 
 # 记录新提示词，自动创建 intake 分支并提交
-.\aiveo.cmd intake -SourcePath D:\path\prompt.md -Title "标题" -Domain aigc
+.\aiveo.cmd intake -SourcePath D:\path\prompt.md -Title "标题" -Kind prompt -Domain aigc
 
 # 用户明确批准后归类
 .\aiveo.cmd approve -Id <intake-id> -Category shot -UserApproved
@@ -36,4 +36,3 @@
 ```
 
 详细流程见 [治理规则](docs/GOVERNANCE.md) 和 [本地接入](docs/LOCAL_SETUP.md)。
-

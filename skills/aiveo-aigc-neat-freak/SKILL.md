@@ -42,12 +42,12 @@ Capture the exact user-provided or newly generated reusable content. Do not sile
 For a file:
 
 ```powershell
-<root>\aiveo.cmd intake -SourcePath <file> -Title <title> -Domain <aiveo|aigc|shared> -SuggestedCategory <category>
+<root>\aiveo.cmd intake -SourcePath <file> -Title <title> -Kind <prompt|workflow|skill|asset> -Domain <aiveo|aigc|shared> -SuggestedCategory <category>
 ```
 
 For generated text, call `scripts\New-PromptIntake.ps1 -Text <text>` directly so the exact output is hashed and committed.
 
-The intake script creates an `intake/prompt/*` branch, writes `record.json`, stores the source and commits it. Report the intake ID and say plainly that it is `pending-user-approval`. Recording is complete at this point; classification into the active library is not.
+The intake script creates an `intake/<kind>/*` branch, writes `record.json`, stores the source and commits it. Report the intake ID and say plainly that it is `pending-user-approval`. Recording is complete at this point; classification into the active library is not. `approve` promotes prompts; approved Skill candidates continue through `skill-change`, and workflow/asset candidates use a dedicated promotion change so their contracts can be reviewed.
 
 ## Promotion Requires Current Approval
 
@@ -130,4 +130,3 @@ Verification: <commands and outcomes>
 Remote: <local only / pushed / PR / merged>
 Pending: <remaining user decision or none>
 ```
-

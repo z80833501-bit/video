@@ -20,7 +20,7 @@ AIVEO / AIGC command router
 
 Usage:
   aiveo.cmd context      [-Domain aiveo|aigc|shared] [-Kind prompt|workflow|skill|asset]
-  aiveo.cmd intake       -SourcePath <file> -Title <title> [-Domain ...]
+  aiveo.cmd intake       -SourcePath <file> -Title <title> [-Kind prompt|workflow|skill|asset] [-Domain ...]
   aiveo.cmd approve      -Id <id> -Category <category> -UserApproved
   aiveo.cmd skill-change -Name <skill> -Action create|modify|delete -Reason <text>
   aiveo.cmd sync         [-Mode Manual|Scheduled|DryRun]

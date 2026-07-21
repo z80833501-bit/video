@@ -3,6 +3,7 @@ param(
     [Parameter(Mandatory = $true, ParameterSetName = 'File')][string]$SourcePath,
     [Parameter(Mandatory = $true, ParameterSetName = 'Text')][string]$Text,
     [Parameter(Mandatory = $true)][string]$Title,
+    [ValidateSet('prompt', 'workflow', 'skill', 'asset')][string]$Kind = 'prompt',
     [ValidateSet('aiveo', 'aigc', 'shared')][string]$Domain = 'shared',
     [ValidateSet('ideation', 'story', 'shot', 'character', 'style', 'audio', 'post-production', 'general')]
     [string]$SuggestedCategory = 'general',
@@ -31,10 +32,16 @@ $now = [DateTimeOffset]::UtcNow
 $stamp = $now.ToString('yyyyMMdd-HHmmss')
 $slug = ConvertTo-AiveoSlug -Value $Title
 $id = "$stamp-$slug"
-$branch = "intake/prompt/$id"
+$branch = "intake/$Kind/$id"
 [void](New-AiveoBranch -Root $repoRoot -Name $branch -AllowedSourcePatterns @('main'))
 
-$intakeDir = Join-Path $repoRoot "intake/prompts/$id"
+$kindDirectory = @{
+    prompt = 'prompts'
+    workflow = 'workflows'
+    skill = 'skills'
+    asset = 'assets'
+}[$Kind]
+$intakeDir = Join-Path $repoRoot "intake/$kindDirectory/$id"
 New-Item -ItemType Directory -Path $intakeDir -Force | Out-Null
 $sourceName = "source$extension"
 $targetSource = Join-Path $intakeDir $sourceName
@@ -50,7 +57,7 @@ $record = [ordered]@{
     schema_version = 1
     id = $id
     title = $Title
-    kind = 'prompt'
+    kind = $Kind
     domain = $Domain
     suggested_category = $SuggestedCategory
     status = 'pending-user-approval'
@@ -59,7 +66,7 @@ $record = [ordered]@{
     sha256 = $hash
     created_at = $now.ToString('o')
     created_by = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
-    suggested_target = "prompts/approved/$Domain/$SuggestedCategory/$slug$extension"
+    suggested_target = if ($Kind -eq 'prompt') { "prompts/approved/$Domain/$SuggestedCategory/$slug$extension" } else { "$kindDirectory/$Domain/$slug$extension" }
     approval = $null
 }
 Write-AiveoJson -Path (Join-Path $intakeDir 'record.json') -Value $record
@@ -77,15 +84,16 @@ $readmeLines = @(
 )
 Write-AiveoUtf8 -Path (Join-Path $intakeDir 'README.md') -Content (($readmeLines -join [Environment]::NewLine) + [Environment]::NewLine)
 
-Invoke-AiveoGit -Root $repoRoot -Arguments @('add', '--', "intake/prompts/$id")
-Invoke-AiveoGit -Root $repoRoot -Arguments @('commit', '-m', "intake(prompt): record $slug for approval")
+Invoke-AiveoGit -Root $repoRoot -Arguments @('add', '--', "intake/$kindDirectory/$id")
+Invoke-AiveoGit -Root $repoRoot -Arguments @('commit', '-m', "intake($Kind): record $slug for approval")
 
 $result = [ordered]@{
     id = $id
+    kind = $Kind
     status = 'pending-user-approval'
     branch = $branch
-    record = "intake/prompts/$id/record.json"
+    record = "intake/$kindDirectory/$id/record.json"
     sha256 = $hash
-    next = ".\aiveo.cmd approve -Id $id -Category $SuggestedCategory -UserApproved"
+    next = if ($Kind -eq 'prompt') { ".\aiveo.cmd approve -Id $id -Category $SuggestedCategory -UserApproved" } else { "Review this $Kind candidate; use its governed lifecycle only after explicit user approval." }
 }
 if ($AsJson) { $result | ConvertTo-Json -Depth 6 } else { [pscustomobject]$result | Format-List }
