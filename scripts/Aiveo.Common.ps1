@@ -84,11 +84,21 @@ function Invoke-AiveoGit {
     param(
         [Parameter(Mandatory = $true)][string]$Root,
         [Parameter(Mandatory = $true)][string[]]$Arguments,
+        [int[]]$AllowedExitCodes = @(0),
         [switch]$PassThru
     )
 
-    $output = @(& git -C $Root @Arguments 2>&1)
-    if ($LASTEXITCODE -ne 0) {
+    $gitExe = (Get-Command git.exe -ErrorAction Stop | Select-Object -First 1).Source
+    $previousPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        $output = @(& $gitExe -C $Root @Arguments 2>&1)
+        $exitCode = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $previousPreference
+    }
+    if ($exitCode -notin $AllowedExitCodes) {
         throw "git $($Arguments -join ' ') failed:`n$($output -join [Environment]::NewLine)"
     }
     if ($PassThru) {

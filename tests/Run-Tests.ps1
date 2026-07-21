@@ -6,6 +6,7 @@ $repoRoot = if ($Root) { [System.IO.Path]::GetFullPath($Root) } else { [System.I
 $testRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("aiveo-tests-" + [guid]::NewGuid().ToString('N'))
 $fixture = Join-Path $testRoot 'repo'
 $assertions = [System.Collections.Generic.List[object]]::new()
+$gitExe = (Get-Command git.exe -ErrorAction Stop | Select-Object -First 1).Source
 
 function Add-TestResult {
     param([string]$Name, [bool]$Passed, [string]$Evidence)
@@ -14,16 +15,32 @@ function Add-TestResult {
 }
 
 function Invoke-TestGit {
-    param([string[]]$Arguments)
-    $output = @(& git -C $fixture @Arguments 2>&1)
-    if ($LASTEXITCODE -ne 0) { throw "git $($Arguments -join ' ') failed: $($output -join ' ')" }
+    param([string[]]$Arguments, [int[]]$AllowedExitCodes = @(0))
+    $previousPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        $output = @(& $script:gitExe -C $fixture @Arguments 2>&1)
+        $exitCode = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $previousPreference
+    }
+    if ($exitCode -notin $AllowedExitCodes) { throw "git $($Arguments -join ' ') failed: $($output -join ' ')" }
     return $output
 }
 
 try {
     New-Item -ItemType Directory -Path $testRoot -Force | Out-Null
-    @(& git clone --quiet --no-hardlinks $repoRoot $fixture 2>&1)
-    if ($LASTEXITCODE -ne 0) { throw 'Unable to clone the test fixture.' }
+    $previousPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        @(& $gitExe clone --quiet --no-hardlinks $repoRoot $fixture 2>&1)
+        $cloneExitCode = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $previousPreference
+    }
+    if ($cloneExitCode -ne 0) { throw 'Unable to clone the test fixture.' }
     [void](Invoke-TestGit -Arguments @('config', 'user.name', 'AIVEO Test'))
     [void](Invoke-TestGit -Arguments @('config', 'user.email', 'aiveo-test@example.invalid'))
 
@@ -114,4 +131,3 @@ finally {
         }
     }
 }
-

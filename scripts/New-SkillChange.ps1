@@ -32,8 +32,7 @@ $branch = "skill/$Action/$Name-$stamp"
 
 $references = @()
 if ($Action -eq 'delete') {
-    $matches = @(& git -C $repoRoot grep -n -I -e $Name -- . ':(exclude)archive/**' ':(exclude)governance/tombstones/**' 2>$null)
-    if ($LASTEXITCODE -notin @(0, 1)) { throw 'Reference scan failed.' }
+    $matches = @((Invoke-AiveoGit -Root $repoRoot -Arguments @('grep', '-n', '-I', '-e', $Name, '--', '.', ':(exclude)archive/**', ':(exclude)governance/tombstones/**') -AllowedExitCodes @(0, 1) -PassThru))
     $references = @($matches)
 }
 
@@ -106,4 +105,3 @@ $result = [ordered]@{
     next = 'Complete the skill change, run .\aiveo.cmd validate, then commit on this branch.'
 }
 if ($AsJson) { $result | ConvertTo-Json -Depth 6 } else { [pscustomobject]$result | Format-List }
-
