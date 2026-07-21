@@ -1,0 +1,16 @@
+{
+    "schema_version":  1,
+    "id":  "20260721-135143-seedance-clean-prompt-writer-candidate",
+    "title":  "Seedance Clean Prompt Writer Candidate",
+    "kind":  "skill",
+    "domain":  "aiveo",
+    "suggested_category":  "shot",
+    "status":  "pending-user-approval",
+    "source_note":  "Reviewed from D:\\guge\\prompt-writter.skill on 2026-07-21",
+    "source_file":  "intake/skills/20260721-135143-seedance-clean-prompt-writer-candidate/source.skill",
+    "sha256":  "d07994192d04beb3b52d8e470f91bc2c86774c43f4c81b17096dc17ad5db901d",
+    "created_at":  "2026-07-21T13:51:43.9186576+00:00",
+    "created_by":  "DESKTOP-MOH3KCR\\wzy",
+    "suggested_target":  "skills/aiveo/seedance-clean-prompt-writer-candidate.skill",
+    "approval":  null
+}
