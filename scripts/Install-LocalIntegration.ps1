@@ -39,13 +39,16 @@ $globalAgents = Join-Path $CodexHome 'AGENTS.md'
 $existingAgents = if (Test-Path -LiteralPath $globalAgents) { Read-AiveoUtf8 -Path $globalAgents } else { '' }
 $startMarker = '<!-- AIVEO-AIGC-MANAGED:START -->'
 $endMarker = '<!-- AIVEO-AIGC-MANAGED:END -->'
-$managedBlock = @"
-$startMarker
+$agentsPath = Join-Path $repoRoot 'AGENTS.md'
+$indexPath = Join-Path $repoRoot 'registry/INDEX.md'
+$routerPath = Join-Path $repoRoot 'aiveo.cmd'
+$managedBlock = @'
+{0}
 # AIVEO / AIGC Default Routing
 
-For AIVEO, AIGC, video generation, cinematic workflow, prompt-library, asset-planning, or related Skill lifecycle work, first read `D:\wzy\video\AGENTS.md` and then `D:\wzy\video\registry\INDEX.md`. Load only indexed files relevant to the task. Record new prompts through `D:\wzy\video\aiveo.cmd intake`; never promote content or delete a Skill without explicit user approval in the current conversation.
-$endMarker
-"@
+For AIVEO, AIGC, video generation, cinematic workflow, prompt-library, asset-planning, or related Skill lifecycle work, first read `{1}` and then `{2}`. Load only indexed files relevant to the task. Record new prompts through `{3} intake`; never promote content or delete a Skill without explicit user approval in the current conversation.
+{4}
+'@ -f $startMarker, $agentsPath, $indexPath, $routerPath, $endMarker
 $pattern = '(?s)' + [regex]::Escape($startMarker) + '.*?' + [regex]::Escape($endMarker)
 if ($existingAgents -match $pattern) {
     $updatedAgents = [regex]::Replace($existingAgents, $pattern, $managedBlock.Trim())
@@ -58,7 +61,8 @@ Write-AiveoUtf8 -Path $globalAgents -Content ($updatedAgents.TrimEnd() + [Enviro
 $configPath = Join-Path $CodexHome 'config.toml'
 if (Test-Path -LiteralPath $configPath) {
     $config = Read-AiveoUtf8 -Path $configPath
-    $projectHeader = "[projects.'d:\wzy\video']"
+    $tomlProjectPath = $repoRoot.Replace('\', '/').ToLowerInvariant()
+    $projectHeader = "[projects.'$tomlProjectPath']"
     if ($config -notmatch [regex]::Escape($projectHeader)) {
         $addition = "$projectHeader$([Environment]::NewLine)trust_level = `"trusted`""
         Write-AiveoUtf8 -Path $configPath -Content ($config.TrimEnd() + [Environment]::NewLine + [Environment]::NewLine + $addition + [Environment]::NewLine)

@@ -48,6 +48,20 @@ try {
     & (Join-Path $fixture 'scripts/Test-Workspace.ps1') -Root $fixture | Out-Null
     Add-TestResult -Name 'baseline-validates' -Passed $true -Evidence 'Fresh clone passes Test-Workspace.ps1.'
 
+    $indexPath = Join-Path $fixture 'registry/INDEX.md'
+    $indexBeforeBytes = [System.IO.File]::ReadAllBytes($indexPath)
+    $indexBefore = [System.Text.Encoding]::UTF8.GetString($indexBeforeBytes)
+    . (Join-Path $fixture 'scripts/Aiveo.Common.ps1')
+    Update-AiveoIndex -Root $fixture
+    $indexAfter = [System.IO.File]::ReadAllText($indexPath, [System.Text.Encoding]::UTF8)
+    $normalizedIndexBefore = $indexBefore -replace "`r`n", "`n"
+    $normalizedIndexAfter = $indexAfter -replace "`r`n", "`n"
+    Add-TestResult -Name 'index-regeneration-is-stable' -Passed ($normalizedIndexAfter -eq $normalizedIndexBefore) -Evidence 'Regenerating the derived index does not create presentation-only drift.'
+    [System.IO.File]::WriteAllBytes($indexPath, $indexBeforeBytes)
+
+    $installerText = [System.IO.File]::ReadAllText((Join-Path $fixture 'scripts/Install-LocalIntegration.ps1'), [System.Text.Encoding]::UTF8)
+    Add-TestResult -Name 'installer-uses-configured-root' -Passed ($installerText -notmatch '(?i)d:\\wzy\\video') -Evidence 'Installer derives global routing and TOML project identity from -Root.'
+
     $sourcePath = Join-Path $testRoot 'sample-prompt.md'
     [System.IO.File]::WriteAllText($sourcePath, "A cinematic tracking shot through rain.`n", [System.Text.UTF8Encoding]::new($false))
     $intakeJson = & (Join-Path $fixture 'scripts/New-PromptIntake.ps1') -Root $fixture -SourcePath $sourcePath -Title 'Rain Tracking Shot' -Domain aiveo -SuggestedCategory shot -AsJson
