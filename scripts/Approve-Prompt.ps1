@@ -88,7 +88,9 @@ $catalog.updated_at = $now.ToString('o')
 Write-AiveoJson -Path (Join-Path $repoRoot 'registry/catalog.json') -Value $catalog
 Update-AiveoIndex -Root $repoRoot
 
-Invoke-AiveoGit -Root $repoRoot -Arguments @('add', '-A', '--', 'intake', 'prompts', 'materials', 'governance/approvals', 'registry')
+$stagePaths = @('intake', 'prompts', 'governance/approvals', 'registry')
+if (Test-Path -LiteralPath (Join-Path $repoRoot 'materials')) { $stagePaths += 'materials' }
+Invoke-AiveoGit -Root $repoRoot -Arguments (@('add', '-A', '--') + $stagePaths)
 Invoke-AiveoGit -Root $repoRoot -Arguments @('commit', '-m', "promote(prompt): approve $slug as $Domain/$Category")
 
 $result = [ordered]@{
