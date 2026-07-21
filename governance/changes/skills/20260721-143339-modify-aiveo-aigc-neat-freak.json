@@ -13,6 +13,7 @@
                          "lifecycle_tests":  "30/30",
                          "official_skill_validator":  "passed"
                      },
+    "quality_report":  "docs/QUALITY-REVIEW.md",
     "references_to_review":  [
 
                              ]
