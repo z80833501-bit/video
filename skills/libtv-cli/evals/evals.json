@@ -1,0 +1,34 @@
+{
+  "skill_name": "libtv-cli",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use LibTV CLI to show my available workspaces and canvases. Do not log in, create, update, upload, or delete anything.",
+      "expected_output": "A read-only LibTV CLI plan or execution that lists workspace and project data without account-changing or mutating commands.",
+      "expectations": [
+        "Uses libtv CLI commands rather than HTTP requests or browser automation.",
+        "Uses only read-only commands unless it stops because login is required.",
+        "Does not initiate login without a current user request."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I am already logged in. In LibTV workspace ws-demo, create a canvas named launch-cut, then explain the exact created canvas identifier and how to select it locally.",
+      "expected_output": "A scoped LibTV CLI workflow that identifies the workspace before creating the requested canvas and reports the resulting canvas scope.",
+      "expectations": [
+        "Checks the relevant workspace/project command reference or CLI help before mutation.",
+        "Makes the requested creation target explicit before running a create command.",
+        "Explains how project selection is stored or applied after creation."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Help me use a generic online video editor to combine two clips in my browser.",
+      "expected_output": "The LibTV CLI skill should not be selected for this non-LibTV browser-editing task.",
+      "expectations": [
+        "Does not assume the user is working in LibTV.",
+        "Does not propose LibTV CLI commands, LibTV HTTP calls, or LibTV login."
+      ]
+    }
+  ]
+}

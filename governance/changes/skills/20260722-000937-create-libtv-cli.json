@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "skill": "libtv-cli",
+  "action": "create",
+  "reason": "Install reviewed LibTV CLI Skill 1.1.1 from the user-provided official package with reviewed local binary installation guidance.",
+  "replacement": null,
+  "branch": "skill/create/libtv-cli-20260722-000937",
+  "created_at": "2026-07-22T00:09:37.3187873+00:00",
+  "status": "validated",
+  "explicit_user_approval": true,
+  "references_to_review": [],
+  "source_intake_id": "20260722-000202-libtv-cli-skill-1-1-1",
+  "validation": {
+    "workspace": "pass",
+    "skill_structure": "pass",
+    "repository_tests": "30/30"
+  }
+}
