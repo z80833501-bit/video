@@ -1,0 +1,16 @@
+{
+    "schema_version":  1,
+    "id":  "20260722-000202-libtv-cli-skill-1-1-1",
+    "title":  "LibTV CLI Skill 1.1.1",
+    "kind":  "skill",
+    "domain":  "aiveo",
+    "suggested_category":  "general",
+    "status":  "pending-user-approval",
+    "source_note":  "Downloaded from https://liblibai-web-static.liblib.cloud/cli/1.1.1/libtv-cli-skill.zip on 2026-07-22; user explicitly requested installation.",
+    "source_file":  "intake/skills/20260722-000202-libtv-cli-skill-1-1-1/source.zip",
+    "sha256":  "8169fb0a24922da519e9d669aed6675b700a93c9aba9404198e3905554ea51e2",
+    "created_at":  "2026-07-22T00:02:02.3262818+00:00",
+    "created_by":  "DESKTOP-MOH3KCR\\wzy",
+    "suggested_target":  "skills/libtv-cli-skill-1-1-1/",
+    "approval":  null
+}
