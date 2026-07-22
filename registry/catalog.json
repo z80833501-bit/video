@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-07-21T15:21:59Z",
+  "updated_at": "2026-07-22T00:10:53.6742445+00:00",
   "entries": [
     {
       "id": "skill:aiveo-aigc-neat-freak",
@@ -37,6 +37,22 @@
         "Seedance 多模态参考",
         "Seedance 视频编辑",
         "Seedance 视频续写"
+      ]
+    },
+    {
+      "id": "skill:libtv-cli",
+      "kind": "skill",
+      "domain": "aiveo",
+      "category": "general",
+      "name": "libtv-cli",
+      "status": "active",
+      "path": "skills/libtv-cli/SKILL.md",
+      "triggers": [
+        "LibTV CLI",
+        "LibTV canvas",
+        "LibTV project",
+        "LibTV node",
+        "LibTV workspace"
       ]
     }
   ]
